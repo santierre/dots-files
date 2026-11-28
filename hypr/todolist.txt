@@ -1,0 +1,29 @@
+Hyprland:
+-Look and feel
+-Misc
+-Input
+-Autostart
+-Perm
+
+Dunst 
+
+Fish
+
+
+
+nvim 
+-text higlight search
+-remap : w -> z b -> a
+-change backgroud color
+-line 
+-bottom bar
+
+
+
+
+
+
+
+
+
+
