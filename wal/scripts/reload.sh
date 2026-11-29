@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # because some wallpaper take longer to load maybe i dont no ...
-sleep 0.05
+sleep 0.1
 
 xrdb -merge ~/.Xresources
 xrdb -merge ~/.cache/wal/xrdb_extra
