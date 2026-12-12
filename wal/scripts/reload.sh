@@ -8,6 +8,6 @@ xrdb -merge ~/.Xresources
 xrdb -merge ~/.cache/wal/xrdb_extra
 
 
-sleep 0.1 
+sleep 0.5 
 
 xdotool key super+F5

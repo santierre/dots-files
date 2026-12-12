@@ -4,13 +4,12 @@
 -- NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
 vim.g.mapleader = ' '
 
-vim.opt.spell = true
+vim.opt.spell = false
 vim.opt.spelllang = { 'fr', 'en' }
 -- OPTIONS
 --
 -- See `:h vim.o`
 -- NOTE: You can change these options as you wish!
--- For more options, you can see `:h option-list`
 -- To see documentation for an option, you can use `:h 'optionname'`, for example `:h 'number'`
 -- (Note the single quotes)
 
@@ -45,6 +44,15 @@ vim.o.confirm = true
 -- KEYMAPS
 --
 -- See `:h vim.keymap.set()`, `:h mapping`, `:h keycodes`
+--
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+--
+vim.keymap.set("n", "<leader><enter>","<cmd>Ex<cr>")
+vim.keymap.set("n", "<tab>", "<cmd>bnext<cr>")
+vim.keymap.set("n", "<s-tab>", "<cmd>bprev<cr>")
+vim.keymap.set("n", "<leader>q", "<cmd>bd %<cr>")
+vim.keymap.set("n", "<leader>w", "<cmd>w<cr>")
 
 -- change to get an azerty mapping to azerty
 vim.keymap.set('n','<m>', '')
@@ -87,8 +95,9 @@ vim.api.nvim_create_user_command('GitBlameLine', function()
 end, { desc = 'Print the git blame for the current line' })
 
 -- PLUGINS
---
--- See `:h :packadd`, `:h vim.pack`
+
+-- Disable Neovim's built-in directory handling
+vim.g.loaded_nvim_dir_plugin = true
 
 -- Add the "nohlsearch" package to automatically disable search highlighting after
 -- 'updatetime' and when going to insert mode.
@@ -96,9 +105,13 @@ vim.cmd('packadd! nohlsearch')
 
 -- Install third-party plugins via "vim.pack.add()".
 vim.pack.add({
+  -- Mason 
+  'https://github.com/mason-org/mason.nvim',
   -- Quickstart configs for LSP
   'https://github.com/neovim/nvim-lspconfig',
+  'https://github.com/ms/nvim-lsp',
   -- Fuzzy picker
+  'https://github.com/junegunn/fzf',
   'https://github.com/ibhagwan/fzf-lua',
   -- Autocompletion
   'https://github.com/nvim-mini/mini.completion',
@@ -108,13 +121,27 @@ vim.pack.add({
   'https://github.com/lewis6991/gitsigns.nvim',
   -- Transparent packground
   'https://github.com/xiyaowong/transparent.nvim',
+  -- Netrw plugin
+  'https://github.com/prichrd/netrw.nvim',
+  -- Dev icon 
+  'https://github.com/nvim-tree/nvim-web-devicons',
+  -- Color Scheme
+  'https://github.com/catppuccin/nvim',
 
 })
 
+vim.cmd.colorscheme "catppuccin-nvim"
 
-
-require('transparent').setup {}
+require('netrw').setup()
 require('fzf-lua').setup { fzf_colors = true }
 require('mini.completion').setup {}
 require('quicker').setup {}
 require('gitsigns').setup {}
+require("mason").setup()
+
+
+
+vim.lsp.enable("clangd");
+vim.lsp.enable("lua_ls");
+
+
